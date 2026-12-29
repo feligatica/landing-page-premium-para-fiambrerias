@@ -5,6 +5,7 @@ import { Funciones } from "@/components/Funciones";
 import { Hero } from "@/components/Hero";
 import { Cierre, Pie } from "@/components/Cierre";
 import { Mantenimiento } from "@/components/Mantenimiento";
+import { Panel } from "@/components/Panel";
 import { Precios } from "@/components/Precios";
 import { Preguntas } from "@/components/Preguntas";
 import { Proceso } from "@/components/Proceso";
@@ -17,6 +18,7 @@ export default function Pagina() {
       <main id="contenido">
         <Hero />
         <Demostracion />
+        <Panel />
         <Funciones />
         <Proceso />
         <Precios />

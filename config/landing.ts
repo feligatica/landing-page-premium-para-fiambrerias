@@ -43,6 +43,7 @@ const cambios = sinLimite ? "cambios chicos de contenido ilimitados" : `hasta ${
 
 export const navegacion = [
   { href: "#demostracion", texto: "Demostración" },
+  { href: "#panel", texto: "Panel" },
   { href: "#incluye", texto: "Qué incluye" },
   { href: "#proceso", texto: "Cómo se hace" },
   { href: "#precios", texto: "Precios" },
@@ -56,6 +57,29 @@ export const pantallas = [
   { id: "combos", nombre: "Combos", texto: "Picadas armadas, para cuántas personas son y qué trae cada una." },
   { id: "local", nombre: "El local", texto: "Dirección, horarios, WhatsApp y cómo llegar." },
 ] as const;
+
+/** Sección "Panel". Los pedidos y clientes son inventados; los precios, los de la demo. */
+export const panel = {
+  pedidos: [
+    { cliente: "Marta", hora: "19:00", items: ["Jamón crudo, 250 g", "1 Picada Clásica"], total: 17_150, codigo: "4827" },
+    { cliente: "Diego", hora: "19:30", items: ["1 Picada Premium"], total: 34_800, codigo: "1563" },
+    { cliente: "Lucía", hora: "18:30", items: ["Queso tybo, 500 g", "1 salame tandilero"], total: 13_200, codigo: "7290" },
+    { cliente: "Raúl", hora: "20:00", items: ["Bondiola curada, 250 g", "Queso pategrás, 250 g"], total: 10_300, codigo: "3418" },
+    { cliente: "Carla", hora: "20:30", items: ["2 Picadas Clásicas"], total: 19_800, codigo: "9056" },
+  ],
+  productos: [
+    { nombre: "Jamón crudo estacionado", foto: "jamon-crudo", precio: 2_900, medida: "los 100 g" },
+    { nombre: "Bondiola curada", foto: "bondiola", precio: 2_500, medida: "los 100 g" },
+    { nombre: "Queso pategrás", foto: "pategras", precio: 1_620, medida: "los 100 g" },
+    { nombre: "Salame tipo tandilero", foto: "salame", precio: 6_800, medida: "la unidad" },
+  ],
+  funciones: [
+    ["Pedidos ordenados", "Ves qué entró, qué estás preparando y qué está para retirar."],
+    ["Aviso por WhatsApp", "Se abre el chat del cliente con el mensaje ya escrito."],
+    ["Retiro con código", "El cliente te dice su código y entregás el pedido correcto."],
+    ["Productos y stock", "Cambiás precios, fotos y stock cuando quieras."],
+  ],
+};
 
 export const aparte = [
   "Dominio propio",
@@ -77,6 +101,7 @@ export const incluidoInicial = [
   "Diseño personalizado",
   "Catálogo con tus productos y combos",
   "Pedidos online para retirar en el local",
+  "Panel para manejar pedidos, productos y precios",
   "WhatsApp, botones de contacto y Google Maps",
   "Versión para celular, tablet y computadora",
   "SEO básico y optimización de velocidad",
@@ -142,18 +167,18 @@ export const preguntas = [
       : "Depende de cuántos productos haya que cargar y de cuándo tengamos las fotos y los datos. En la reunión inicial acordamos la fecha de entrega.",
   },
   { p: "¿Necesito tener conocimientos técnicos?", r: "No. Vos nos pasás la información de tu negocio y nosotros nos ocupamos del diseño, el desarrollo y la publicación." },
-  { p: "¿Puedo modificar los productos y precios?", r: `Sí. Nos mandás los cambios y los cargamos. El mantenimiento incluye ${cambios}.${sinLimite ? "" : " Si necesitás más, te pasamos un presupuesto."}` },
+  { p: "¿Puedo modificar los productos y precios?", r: `Sí, vos mismo desde el panel. Si preferís, nos mandás los cambios y los cargamos: el mantenimiento incluye ${cambios}.${sinLimite ? "" : " Si necesitás más, te pasamos un presupuesto."}` },
   { p: "¿La página funciona en celulares?", r: "Sí. Se adapta a celulares, tablets y computadoras. Podés comprobarlo abriendo la demostración desde tu teléfono." },
   {
     p: "¿Incluye dominio y hosting?",
     r: `${condiciones.hostingIncluidoEnMantenimiento ? "El hosting está incluido en el mantenimiento mensual." : "El hosting se paga aparte."} ${condiciones.dominioIncluido ? "El dominio también está incluido." : "El dominio propio se paga aparte."} La configuración de los dos está incluida en el precio inicial.`,
   },
-  { p: "¿Puedo agregar nuevos productos?", r: "Sí. Sumar un producto entra en el mantenimiento. Una carga grande, como una línea completa, se presupuesta aparte." },
+  { p: "¿Puedo agregar nuevos productos?", r: "Sí. Podés cargarlos desde el panel o pedirnos que los sumemos, que entra en el mantenimiento. Una carga grande, como una línea completa, se presupuesta aparte." },
   { p: "¿Cómo funciona el mantenimiento?", r: `Son ${pesos(precios.mantenimiento)} por mes. Cubre el cuidado técnico de la página, el soporte y ${cambios}.` },
   {
     p: "¿Qué sucede si dejo de pagar el mantenimiento?",
     r: `${condiciones.hostingIncluidoEnMantenimiento ? "El mantenimiento cubre el hosting, así que la página lo necesita para seguir online. " : "Se interrumpen el soporte, la supervisión y los cambios. "}Las condiciones para darlo de baja las acordamos antes de empezar.`,
   },
-  { p: "¿La página permite recibir pedidos?", r: "Sí, y está incluido en el precio inicial. El cliente arma el pedido en la web y lo retira con un código, como en la demostración. También te puede escribir por WhatsApp. El cobro online se presupuesta aparte." },
+  { p: "¿La página permite recibir pedidos?", r: "Sí, y está incluido en el precio inicial. El cliente arma el pedido en la web, vos lo recibís en tu panel y él lo retira con un código, como en la demostración. También te puede escribir por WhatsApp. El cobro online se presupuesta aparte." },
   { p: "¿Puedo solicitar cambios después de publicarla?", r: "Sí. Los chicos entran en el mantenimiento. Para secciones nuevas, rediseños o funciones extra te pasamos un presupuesto antes de hacerlos." },
 ];

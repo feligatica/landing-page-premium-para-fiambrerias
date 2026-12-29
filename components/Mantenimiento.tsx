@@ -15,7 +15,7 @@ export function Mantenimiento() {
           </div>
           <div className={s.contenido}>
             <h3>Cambios de contenido</h3>
-            <p>Nos los pedís por WhatsApp.</p>
+            <p>Los hacés vos desde el panel o nos los pedís por WhatsApp.</p>
             {n === "ilimitados" ? (
               <p className={s.sinLimite}>Todos los que necesites, sin límite por mes.</p>
             ) : (
