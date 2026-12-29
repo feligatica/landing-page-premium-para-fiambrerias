@@ -1,0 +1,44 @@
+/* Notebook y celular en CSS 3D: bisagra, teclado y canto reales, sin librerías. */
+.notebook { position: relative; width: 100%; container-type: inline-size; transform-style: preserve-3d; }
+.tapa {
+  position: relative; aspect-ratio: 1440 / 940; padding: 1.7% 1.7% 2.4%;
+  background: linear-gradient(#2b2523, #15100f); border-radius: 14px 14px 2px 2px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 1px rgb(255 255 255 / 0.35);
+  transform-origin: 50% 100%; transform: rotateX(9deg); backface-visibility: hidden;
+}
+.pantalla, .vidrio { position: relative; width: 100%; height: 100%; overflow: hidden; background: #12100e; }
+.pantalla { border-radius: 5px; }
+.pantalla img, .vidrio img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top;
+  opacity: 0; transition: opacity 420ms ease;
+}
+.pantalla img[data-activa="true"], .vidrio img[data-activa="true"] { opacity: 1; }
+.pantalla::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgb(255 255 255 / 0.1), transparent 32%); pointer-events: none; }
+
+.base {
+  position: absolute; left: 0; top: 100%; width: 100%; height: var(--fondo-base, 54cqw);
+  transform-origin: 50% 0; transform: rotateX(90deg);
+  background: linear-gradient(#a89c92, #cbbfb3 40%, #d8cdc1); border-radius: 0 0 16px 16px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.teclas {
+  position: absolute; inset: 9% 9% 46%; border-radius: 6px; background-color: #231b19;
+  background-image: linear-gradient(90deg, #a89c92 0 9%, transparent 9%), linear-gradient(#a89c92 0 14%, transparent 14%);
+  background-size: 7.14% 100%, 100% 20%;
+}
+.panelTactil { position: absolute; left: 32%; right: 32%; bottom: 7%; height: 32%; border-radius: 6px; background: rgb(60 45 38 / 0.12); box-shadow: inset 0 0 0 1px rgb(60 45 38 / 0.22); }
+.frente { position: absolute; left: 0; top: 100%; width: 100%; height: 1.9cqw; transform: translateZ(var(--fondo-base, 54cqw)); background: linear-gradient(#ece2d6, #8d8178); border-radius: 0 0 12px 12px; }
+
+.abre { animation: abrir 1500ms 150ms var(--sale) both; }
+@keyframes abrir { from { transform: rotateX(-74deg); } to { transform: rotateX(9deg); } }
+
+.celular { position: relative; width: 100%; aspect-ratio: 390 / 820; transform-style: preserve-3d; }
+.cara, .canto { position: absolute; inset: 0; border-radius: 13% / 6.2%; }
+.cara { padding: 3.2%; background: #17100f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); }
+.canto { background: linear-gradient(90deg, #8d7c70, #d9cbbd 30%, #75655b); transform: translateZ(-14px); box-shadow: 0 0 0 1px #4d3d36; }
+.canto::before, .canto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #a59486; transform: translateZ(5px); }
+.canto::after { transform: translateZ(10px); }
+.canto { transform-style: preserve-3d; }
+.vidrio { border-radius: 11% / 5.2%; }
+
+@media (prefers-reduced-motion: reduce) { .abre { animation: none; } }

@@ -1,0 +1,35 @@
+.hero { background: var(--vino); color: var(--papel); overflow: clip; }
+.contenido { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); align-items: center; min-height: min(820px, calc(100svh - 68px)); padding-block: 40px 72px; }
+.texto { position: relative; z-index: 2; }
+.texto h1 { font-size: clamp(46px, 5.7vw, 92px); line-height: 0.97; }
+.texto p { max-width: 33em; margin-top: 28px; font-size: 19px; color: #f0dcd2; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+.escena { position: relative; align-self: stretch; min-height: 560px; perspective: 1700px; perspective-origin: 40% 40%; }
+.tabla { position: absolute; width: min(72vw, 1040px); max-width: none; left: 26%; top: 50%; translate: 0 -54%; filter: drop-shadow(0 40px 50px rgb(20 0 5 / 0.6)); }
+.notebook { position: absolute; left: 9%; top: 50%; width: min(43vw, 650px); margin-top: calc(min(43vw, 650px) * -0.45); transform-style: preserve-3d; }
+.notebook::after { content: ""; position: absolute; left: 2%; top: 101%; width: 96%; height: 74%; transform-origin: 50% 0; transform: rotateX(90deg) translateZ(-24px); background: rgb(20 0 5 / 0.75); filter: blur(28px); }
+.celular { position: absolute; right: -4%; bottom: 5%; width: clamp(130px, 13.4vw, 200px); perspective: 1200px; }
+.celularGiro { transform-style: preserve-3d; filter: drop-shadow(-18px 34px 26px rgb(20 0 5 / 0.55)); }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .texto > * { animation: entra 800ms var(--sale) both; }
+  .texto > :nth-child(2) { animation-delay: 90ms; }
+  .texto > :nth-child(3) { animation-delay: 160ms; }
+  .celular { animation: entra 900ms 700ms var(--sale) both; }
+}
+@keyframes entra { from { opacity: 0; translate: 0 24px; } }
+
+@media (max-width: 960px) {
+  .contenido { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 36px 0; }
+  .texto h1 { font-size: clamp(43px, 11.6vw, 76px); }
+  .texto p { margin-top: 20px; font-size: 17px; }
+  .acciones { margin-top: 26px; }
+  .escena { min-height: 0; height: min(104vw, 680px); margin-top: 8px; }
+  .tabla { width: 118vw; left: 8%; top: 62%; }
+  .texto { padding-bottom: 8px; }
+  .notebook { width: 76vw; left: 1%; top: 47%; margin-top: -36vw; }
+  .celular { width: 25vw; right: 0; bottom: 8%; }
+}
+@media (min-width: 600px) and (max-width: 960px) { .tabla { width: 92vw; left: 24%; top: 68%; } .notebook { width: 70vw; margin-top: -32vw; } }
+@media (max-width: 480px) { .acciones :global(.boton) { flex: 1 1 100%; } }

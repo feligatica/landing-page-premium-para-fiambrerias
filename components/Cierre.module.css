@@ -1,0 +1,21 @@
+.cierre { position: relative; background: var(--vino); color: var(--papel); overflow: clip; }
+.tabla { position: absolute; right: max(-17vw, calc(50vw - 1000px)); top: 50%; translate: 0 -50%; width: min(60vw, 960px); max-width: none; filter: drop-shadow(0 40px 50px rgb(20 0 5 / 0.6)); }
+.texto { position: relative; padding-block: clamp(110px, 14vw, 220px); }
+.texto h2 { max-width: 7.6em; font-size: clamp(46px, 5.9vw, 94px); }
+.texto p { max-width: 25em; margin-block: 28px 36px; font-size: 19px; color: #f0dcd2; }
+.pie { background: var(--noche); color: var(--papel); font-size: 16px; }
+.pieFila { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding-block: 64px 32px; }
+.marca { font: 400 40px/1 var(--titulo); margin-bottom: 12px; }
+.pie nav, .pie address { display: grid; justify-items: start; align-content: start; font-style: normal; }
+.pie nav a { padding-block: 9px; text-decoration: none; }
+.pie address span { color: var(--claro-suave); }
+.pie address a { display: inline-block; padding-block: 10px; color: var(--papel); margin-left: 6px; text-underline-offset: 4px; }
+.derechos { grid-column: 1 / -1; margin-top: 24px; font-size: 14px; color: var(--claro-suave); }
+@media (hover: hover) and (pointer: fine) { .pie nav a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+@media (max-width: 860px) {
+  .tabla { width: 128vw; right: -34vw; top: auto; bottom: 0; translate: 0 46%; }
+  .texto { padding-block: 88px 74vw; }
+  .texto h2 { max-width: none; }
+  .texto :global(.boton) { width: 100%; }
+  .pieFila { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

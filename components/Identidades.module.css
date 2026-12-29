@@ -1,0 +1,13 @@
+.caja { display: grid; gap: 18px; }
+.web { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; box-shadow: 0 34px 50px -26px rgb(15 0 4 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.08); transform: perspective(1300px) rotateY(-7deg) rotateX(3deg); transition: background-color 420ms ease, color 420ms ease, transform 500ms var(--sale); }
+.dato { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 9%; gap: 16px; min-width: 0; }
+.dato strong { font-size: clamp(29px, 3.6vw, 52px); line-height: 0.98; letter-spacing: -0.03em; }
+.accion { padding: 10px 14px; border-radius: 5px; font-size: 14px; font-weight: 600; transition: background-color 420ms ease, color 420ms ease; }
+.foto { position: relative; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms ease; }
+.foto img[data-activa="true"] { opacity: 1; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 10px; border: 1px solid var(--linea-clara); border-radius: 6px; background: none; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 180ms ease, color 180ms ease; }
+.opciones button[aria-pressed="true"] { background: var(--papel); color: var(--tinta); }
+.opciones i { width: 24px; height: 24px; border-radius: 4px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25); }
+@media (hover: hover) and (pointer: fine) { .web:hover { transform: perspective(1300px); } }
