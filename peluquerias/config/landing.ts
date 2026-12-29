@@ -17,8 +17,8 @@ export const contacto = {
 
 /** Poné un número (ej.: 150_000) y aparece "$150.000". Con null la página dice "A presupuestar". */
 export const precios: { inicial: number | null; mantenimiento: number | null } = {
-  inicial: null,
-  mantenimiento: null,
+  inicial: 150_000,
+  mantenimiento: 45_000,
 };
 
 type Estado = "incluido" | "adicional" | null;
