@@ -25,8 +25,8 @@ export const precios = {
 export const condiciones = {
   /** Ej.: "entre 2 y 3 semanas". Con "" la página explica de qué depende. */
   plazo: "",
-  /** Cambios chicos de contenido incluidos por mes en el mantenimiento. */
-  cambiosPorMes: 2,
+  /** Cambios chicos de contenido incluidos por mes: un número o "ilimitados". */
+  cambiosPorMes: "ilimitados" as number | "ilimitados",
   /** true = incluido en el servicio, false = se paga aparte. */
   dominioIncluido: false,
   hostingIncluidoEnMantenimiento: true,
@@ -37,8 +37,9 @@ export const enlaceWhatsapp = (mensaje = contacto.mensaje) =>
 
 export const pesos = (n: number) => "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-const cambios = `${condiciones.cambiosPorMes} ${condiciones.cambiosPorMes === 1 ? "cambio chico" : "cambios chicos"} de contenido por mes`;
-export const textoCambios = cambios;
+const n = condiciones.cambiosPorMes;
+const sinLimite = n === "ilimitados";
+const cambios = sinLimite ? "cambios chicos de contenido ilimitados" : `hasta ${n} ${n === 1 ? "cambio chico" : "cambios chicos"} de contenido por mes`;
 
 export const navegacion = [
   { href: "#demostracion", texto: "Demostración" },
@@ -75,6 +76,7 @@ export const pasos = [
 export const incluidoInicial = [
   "Diseño personalizado",
   "Catálogo con tus productos y combos",
+  "Pedidos online para retirar en el local",
   "WhatsApp, botones de contacto y Google Maps",
   "Versión para celular, tablet y computadora",
   "SEO básico y optimización de velocidad",
@@ -89,7 +91,7 @@ export const incluidoMensual = [
   "Actualizaciones de seguridad",
   "Copias de seguridad",
   "Soporte técnico",
-  `Hasta ${cambios}`,
+  cambios[0].toUpperCase() + cambios.slice(1),
 ];
 
 export const gastosExternos = [
@@ -100,7 +102,7 @@ export const gastosExternos = [
   },
   {
     nombre: "Hosting",
-    detalle: "El servicio que mantiene la página en internet.",
+    detalle: "El servicio que mantiene la página en internet. Usamos Netlify.",
     estado: condiciones.hostingIncluidoEnMantenimiento ? "Incluido en el mantenimiento" : "Se paga aparte",
   },
   {
@@ -140,18 +142,18 @@ export const preguntas = [
       : "Depende de cuántos productos haya que cargar y de cuándo tengamos las fotos y los datos. En la reunión inicial acordamos la fecha de entrega.",
   },
   { p: "¿Necesito tener conocimientos técnicos?", r: "No. Vos nos pasás la información de tu negocio y nosotros nos ocupamos del diseño, el desarrollo y la publicación." },
-  { p: "¿Puedo modificar los productos y precios?", r: `Sí. Nos mandás los cambios y los cargamos. El mantenimiento incluye hasta ${cambios}; si necesitás más, te pasamos un presupuesto.` },
+  { p: "¿Puedo modificar los productos y precios?", r: `Sí. Nos mandás los cambios y los cargamos. El mantenimiento incluye ${cambios}.${sinLimite ? "" : " Si necesitás más, te pasamos un presupuesto."}` },
   { p: "¿La página funciona en celulares?", r: "Sí. Se adapta a celulares, tablets y computadoras. Podés comprobarlo abriendo la demostración desde tu teléfono." },
   {
     p: "¿Incluye dominio y hosting?",
     r: `${condiciones.hostingIncluidoEnMantenimiento ? "El hosting está incluido en el mantenimiento mensual." : "El hosting se paga aparte."} ${condiciones.dominioIncluido ? "El dominio también está incluido." : "El dominio propio se paga aparte."} La configuración de los dos está incluida en el precio inicial.`,
   },
-  { p: "¿Puedo agregar nuevos productos?", r: "Sí. Sumar un producto entra en los cambios chicos del mes. Una carga grande, como una línea completa, se presupuesta aparte." },
-  { p: "¿Cómo funciona el mantenimiento?", r: `Son ${pesos(precios.mantenimiento)} por mes. Cubre el cuidado técnico de la página, el soporte y hasta ${cambios}.` },
+  { p: "¿Puedo agregar nuevos productos?", r: "Sí. Sumar un producto entra en el mantenimiento. Una carga grande, como una línea completa, se presupuesta aparte." },
+  { p: "¿Cómo funciona el mantenimiento?", r: `Son ${pesos(precios.mantenimiento)} por mes. Cubre el cuidado técnico de la página, el soporte y ${cambios}.` },
   {
     p: "¿Qué sucede si dejo de pagar el mantenimiento?",
     r: `${condiciones.hostingIncluidoEnMantenimiento ? "El mantenimiento cubre el hosting, así que la página lo necesita para seguir online. " : "Se interrumpen el soporte, la supervisión y los cambios. "}Las condiciones para darlo de baja las acordamos antes de empezar.`,
   },
-  { p: "¿La página permite recibir pedidos?", r: "Sí, por WhatsApp: el cliente toca un botón y te escribe. La demostración muestra además un pedido armado en la web, que se retira con un código. Si te interesa ese sistema, lo vemos en la reunión inicial." },
+  { p: "¿La página permite recibir pedidos?", r: "Sí, y está incluido en el precio inicial. El cliente arma el pedido en la web y lo retira con un código, como en la demostración. También te puede escribir por WhatsApp. El cobro online se presupuesta aparte." },
   { p: "¿Puedo solicitar cambios después de publicarla?", r: "Sí. Los chicos entran en el mantenimiento. Para secciones nuevas, rediseños o funciones extra te pasamos un presupuesto antes de hacerlos." },
 ];

@@ -11,6 +11,7 @@
 .cuenta { display: flex; align-items: flex-end; gap: 18px; margin-block: 24px 28px; }
 .cuenta b { font: 400 clamp(110px, 11vw, 168px)/0.72 var(--titulo); color: var(--vino); }
 .cuenta span { max-width: 8em; font-size: 20px; line-height: 1.2; font-weight: 500; }
+.sinLimite { margin-block: 24px 28px; font: 400 clamp(34px, 3.3vw, 48px)/1.05 var(--titulo); letter-spacing: -0.015em; color: var(--vino); }
 .contenido h4 { margin: 24px 0 6px; font-size: 17px; font-weight: 600; }
 .contenido li { padding-block: 3px; }
 @media (max-width: 820px) { .columnas { grid-template-columns: minmax(0, 1fr); } }

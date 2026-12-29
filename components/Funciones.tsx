@@ -94,7 +94,7 @@ export function Funciones() {
         </div>
 
         <div className={s.aparte}>
-          <div><h3>Las diez están incluidas</h3><p>Entran en el precio inicial, sin adicionales.</p></div>
+          <div><h3>Las diez están incluidas</h3><p>Entran en el precio inicial, sin adicionales. Los pedidos online también.</p></div>
           <div><h3>Se paga o se presupuesta aparte</h3><ul>{aparte.map((a) => <li key={a}>{a}</li>)}</ul></div>
         </div>
       </div>

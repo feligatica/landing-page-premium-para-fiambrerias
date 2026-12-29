@@ -16,7 +16,11 @@ export function Mantenimiento() {
           <div className={s.contenido}>
             <h3>Cambios de contenido</h3>
             <p>Nos los pedís por WhatsApp.</p>
-            <p className={s.cuenta}><b>{n}</b><span>{n === 1 ? "cambio chico incluido" : "cambios chicos incluidos"} por mes</span></p>
+            {n === "ilimitados" ? (
+              <p className={s.sinLimite}>Todos los que necesites, sin límite por mes.</p>
+            ) : (
+              <p className={s.cuenta}><b>{n}</b><span>{n === 1 ? "cambio chico incluido" : "cambios chicos incluidos"} por mes</span></p>
+            )}
             <h4>Son cambios chicos</h4>
             <ul>{mantenimiento.contenido.map((x) => <li key={x}>{x}</li>)}</ul>
             <h4>Se presupuestan aparte</h4>
