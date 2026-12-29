@@ -1,0 +1,10 @@
+.pie { padding: 64px 0 40px; }
+.columnas { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px 48px; }
+.marca { font: 300 44px/1 var(--titulo); letter-spacing: -0.04em; margin-bottom: 14px; }
+.marca + p { max-width: 22em; color: var(--claro-suave); }
+.pie a { text-decoration: none; padding-block: 9px; }
+.pie nav, .contacto { display: grid; justify-items: start; align-content: start; }
+.legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 24px; font-size: 15px; color: var(--claro-suave); }
+.legal span { margin-left: auto; }
+@media (hover: hover) and (pointer: fine) { .pie a:hover { text-decoration: underline; text-underline-offset: 5px; } }
+@media (max-width: 760px) { .columnas { grid-template-columns: minmax(0, 1fr); } .legal span { margin: 10px 0 0; width: 100%; } }

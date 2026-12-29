@@ -1,0 +1,30 @@
+.seccion { padding-block: var(--aire); background: var(--grafito); }
+.cabeza { max-width: 900px; }
+.cabeza h2 { font-size: clamp(46px, 7.4vw, 112px); }
+.cabeza p { margin-top: 26px; font-size: clamp(18px, 1.6vw, 22px); color: var(--claro-suave); max-width: 32em; }
+.cabeza p + p { margin-top: 10px; }
+.recorrido { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); margin-top: 24px; }
+.fija { position: sticky; top: 68px; height: calc(100svh - 68px); display: flex; flex-direction: column; justify-content: center; }
+.nota { margin-top: 20px; font-size: 15px; color: var(--claro-suave); }
+.paso { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; }
+.paso > div:last-child { transition: opacity 400ms ease; }
+.nombre { font-weight: 600; color: var(--champagne); }
+.paso h3 { margin-top: 8px; font: 300 clamp(30px, 2.9vw, 42px)/1.1 var(--titulo); letter-spacing: -0.025em; }
+.paso h3 + p { margin-top: 16px; font-size: 18px; color: #cbc5ba; }
+.paso ul { display: grid; gap: 12px; margin-top: 24px; }
+.paso li { display: flex; gap: 12px; }
+.paso li svg { flex: none; margin-top: 4px; color: var(--champagne); }
+.retrato { display: none; }
+.resto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 48px; margin-top: clamp(40px, 6vw, 88px); padding: clamp(26px, 3.4vw, 44px); background: var(--grafito-alto); border-radius: 14px; }
+.resto p { color: #cbc5ba; font-size: 18px; }
+@media (min-width: 901px) and (scripting: enabled) { .paso[data-activa="false"] > div:last-child { opacity: 0.35; } }
+@media (max-width: 900px) {
+  .recorrido { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+  .fija { position: static; height: auto; }
+  .fija .nota { margin-top: 28px; }
+  .paso { min-height: 0; padding-block: 36px; gap: 28px; }
+  .retrato { display: block; perspective: 900px; }
+  .retrato img { width: min(68%, 280px); height: auto; aspect-ratio: 390 / 640; object-fit: cover; object-position: top; margin-inline: auto; border: 5px solid #050505; border-radius: 26px; box-shadow: 0 0 0 1.5px #a88c5b, 0 40px 60px -20px #000; transform: rotateY(-14deg) rotateX(5deg); }
+  .paso:nth-child(even) .retrato img { transform: rotateY(14deg) rotateX(5deg); }
+  .resto { grid-template-columns: minmax(0, 1fr); }
+}

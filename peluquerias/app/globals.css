@@ -1,0 +1,76 @@
+/* Base y tokens. Cada sección tiene su propio .module.css en /components. */
+:root {
+  --negro: #0e0d0c;
+  --grafito: #1d1c1a;
+  --grafito-alto: #2b2926;
+  --blanco: #f6f4f0;
+  --pared: #e9e5de;
+  --beige: #d9d1c4;
+  --tinta: #171513;
+  --tinta-suave: #5d574e;
+  --claro-suave: #aaa396;
+  --champagne: #d8bf94;
+  --champagne-hondo: #7a6238;
+  --metal: linear-gradient(90deg, #8f7548, #f1e2c2 38%, #cdb283 55%, #7d653b);
+  --linea: rgb(23 21 19 / 0.16);
+  --linea-clara: rgb(246 244 240 / 0.16);
+
+  --titulo: var(--f-jost), "Century Gothic", sans-serif;
+  --texto: var(--f-instrument), system-ui, sans-serif;
+
+  --margen: clamp(20px, 5vw, 80px);
+  --aire: clamp(88px, 11vw, 176px);
+  --ancho: 1320px;
+
+  --sale: cubic-bezier(0.23, 1, 0.32, 1);
+  --mueve: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanco); color: var(--tinta); font: 400 17px/1.55 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-family: var(--titulo); font-weight: 300; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(40px, 5.6vw, 80px); }
+h3 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--champagne-hondo); outline-offset: 3px; }
+.oscuro :focus-visible { outline-color: var(--champagne); }
+::selection { background: var(--champagne); color: var(--negro); }
+
+.marco { width: 100%; max-width: calc(var(--ancho) + var(--margen) * 2); margin-inline: auto; padding-inline: var(--margen); }
+.oscuro { background: var(--negro); color: var(--blanco); }
+.salto { position: absolute; left: 16px; top: -80px; z-index: 50; padding: 12px 18px; background: var(--negro); color: var(--blanco); }
+.salto:focus { top: 12px; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 28px; border: 1px solid transparent; border-radius: 28px;
+  font-weight: 600; font-size: 17px; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer;
+  transition: transform 160ms var(--sale), background-color 180ms ease, border-color 180ms ease;
+}
+.boton:active { transform: scale(0.97); }
+.boton svg { flex: none; }
+.boton-negro { background: var(--negro); color: var(--blanco); }
+.boton-champagne { background: var(--champagne); color: var(--negro); }
+.boton-linea { border-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .boton-negro:hover { background: var(--grafito-alto); }
+  .boton-champagne:hover { background: #e8d3ad; }
+  .boton-linea:hover { background: rgb(128 118 100 / 0.16); }
+}
+
+/* Aparición al entrar en pantalla. Sin JavaScript el contenido se ve igual. */
+@media (scripting: enabled) {
+  .aparece { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--sale), transform 800ms var(--sale); transition-delay: var(--demora, 0ms); }
+  .aparece[data-visto] { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparece { transform: none; transition-duration: 200ms; transition-delay: 0ms; }
+  .boton:active { transform: none; }
+}

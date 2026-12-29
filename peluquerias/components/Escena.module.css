@@ -1,0 +1,23 @@
+.escena { position: relative; perspective: 1700px; perspective-origin: 40% 40%; padding: 0 0 clamp(40px, 7vw, 96px) 0; }
+.monitor { position: relative; width: 92%; transform: rotateY(var(--giro)) rotateX(3deg); transform-style: preserve-3d; transition: transform 900ms var(--sale); }
+.pantalla { position: relative; aspect-ratio: 16 / 10; padding: 0; border: 9px solid #0b0a09; border-radius: 12px; overflow: hidden; background: #121110; box-shadow: 0 0 0 1px rgb(216 191 148 / 0.45), 0 60px 70px -36px rgb(20 14 6 / 0.65), 0 20px 30px -18px rgb(20 14 6 / 0.4); }
+.canto { position: absolute; top: 6px; bottom: 6px; right: 0; width: 16px; background: linear-gradient(90deg, #6d5732, #cdb283); transform-origin: 100% 50%; transform: rotateY(90deg); }
+.pantalla img, .vidrio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 420ms ease; }
+.pantalla img[data-activa="true"], .vidrio img[data-activa="true"] { opacity: 1; }
+.celular { position: absolute; right: 0; bottom: 0; width: 24%; transform: translateY(var(--alza)) rotateY(-16deg) rotateX(4deg); transform-style: preserve-3d; transition: transform 900ms var(--sale); }
+.vidrio { position: relative; aspect-ratio: 390 / 844; overflow: hidden; border: 5px solid #0b0a09; border-radius: clamp(16px, 2vw, 28px); background: #121110; box-shadow: 0 0 0 1.5px #a88c5b, 0 40px 44px -20px rgb(20 14 6 / 0.7); }
+.cuerpo { position: absolute; inset: 0; border-radius: clamp(16px, 2vw, 28px); background: linear-gradient(90deg, #7d653b, #d8bf94); transform: translateZ(-12px); }
+@media (min-width: 901px) {
+  .escena:has([data-solo-escritorio]) .monitor { width: 86%; }
+  .celular[data-solo-escritorio] { width: 20%; }
+}
+@media (max-width: 900px) {
+  .monitor { width: 96%; }
+  .pantalla { border-width: 6px; }
+  .celular { width: 33%; }
+  .escena { padding-bottom: 22%; }
+  .celular[data-solo-escritorio] { display: none; }
+  .escena:has([data-solo-escritorio]) { padding-bottom: 0; }
+  .escena:has([data-solo-escritorio]) .monitor { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .monitor, .celular { transition: none; } }

@@ -1,0 +1,52 @@
+.seccion { padding-block: var(--aire); background: var(--beige); overflow: clip; }
+.cabeza { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 96px); align-items: end; }
+.cabeza p { font-size: 18px; }
+.escena { display: grid; grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); max-width: 1120px; margin: clamp(48px, 7vw, 96px) auto 0; perspective: 1500px; }
+.hoja { position: relative; transition: transform 900ms var(--sale); }
+.izq { transform-origin: 100% 50%; transform: rotateY(16deg); }
+.der { transform-origin: 0 50%; transform: rotateY(-16deg); }
+.escena[data-paso="2"] .izq { transform: rotateY(20deg); }
+.escena[data-paso="2"] .der { transform: rotateY(-6deg); }
+.hoja figcaption { font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+.izq figcaption { text-align: right; padding-right: 20px; }
+.der figcaption { padding-left: 20px; }
+.vidrio { position: relative; aspect-ratio: 700 / 620; background: #121110; border: clamp(14px, 2.4vw, 34px) solid #121110; border-radius: 8px; box-shadow: 0 0 0 2px #a88c5b, 0 60px 60px -36px rgb(48 36 18 / 0.6); }
+.vidrio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top; opacity: 0; transition: opacity 260ms ease; }
+.vidrio img[data-activa="true"] { opacity: 1; }
+.der .vidrio img { transition-delay: 420ms; }
+/* Marca el precio que cambió */
+.marca { position: absolute; top: 5%; right: -2%; width: 39%; height: 14%; border: 2px solid var(--champagne); border-radius: 6px; opacity: 0; transform: scale(1.25); transition: opacity 200ms ease, transform 420ms var(--sale); }
+.escena[data-paso="2"] .marca { opacity: 1; transform: none; transition-delay: 520ms; }
+.bisagra { position: relative; z-index: 2; margin-top: 32px; margin-bottom: -10px; border-radius: 6px; background: var(--metal); }
+.bisagra i { position: absolute; left: 50%; top: 14%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: radial-gradient(#fff, rgb(255 236 196 / 0.9) 25%, transparent 68%); opacity: 0; transform: translateX(-190px); }
+.escena[data-paso="2"] .bisagra i { animation: cruza 760ms var(--mueve); }
+@keyframes cruza { 0% { opacity: 0; transform: translateX(-190px) scale(0.6); } 30% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(330px) scale(0.6); } }
+.bisagra span { position: absolute; top: calc(100% + 18px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 600; font-size: 16px; }
+.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(84px, 9vw, 120px); counter-reset: p; }
+.pasos button { width: 100%; height: 100%; display: grid; align-content: start; gap: 6px; padding: 20px 20px 22px 0; border: 0; border-top: 2px solid rgb(23 21 19 / 0.25); background: none; text-align: left; cursor: pointer; transition: border-color 250ms ease; }
+.pasos button[aria-current] { border-top-color: var(--tinta); }
+.pasos strong { font: 400 26px/1.15 var(--titulo); letter-spacing: -0.02em; }
+.pasos strong::before { counter-increment: p; content: counter(p) ". "; }
+.pasos span { color: #4a443b; }
+.vuelta { margin-top: 44px; max-width: 44em; font-size: 18px; }
+@media (max-width: 760px) {
+  .cabeza { grid-template-columns: minmax(0, 1fr); }
+  .escena { grid-template-columns: minmax(0, 1fr); perspective: 1000px; }
+  .izq { transform-origin: 50% 100%; transform: rotateX(-9deg); }
+  .der { transform-origin: 50% 0; transform: rotateX(9deg); }
+  .escena[data-paso="2"] .izq { transform: rotateX(-13deg); }
+  .escena[data-paso="2"] .der { transform: rotateX(3deg); }
+  .hoja figcaption, .izq figcaption, .der figcaption { text-align: left; padding: 0; }
+  .der { display: flex; flex-direction: column-reverse; }
+  .der figcaption { margin: 16px 0 0; }
+  .vidrio { aspect-ratio: 700 / 420; overflow: hidden; border-width: 18px; }
+  .vidrio img { object-fit: cover; }
+  .marca { top: 7%; right: 1px; width: 36%; height: 21%; }
+  .bisagra { margin: 0 -6px; height: 34px; display: grid; place-items: center; background: linear-gradient(#8f7548, #f1e2c2 38%, #cdb283 55%, #7d653b); }
+  .bisagra span { position: static; transform: none; font-size: 15px; }
+  .bisagra i { top: 50%; transform: translateY(-120px); }
+  .escena[data-paso="2"] .bisagra i { animation-name: baja; }
+  .pasos { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 44px; }
+}
+@keyframes baja { 0% { opacity: 0; transform: translateY(-120px) scale(0.6); } 30%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(110px) scale(0.6); } }
+@media (prefers-reduced-motion: reduce) { .hoja, .marca { transition: none; } .escena[data-paso="2"] .bisagra i { animation: none; } }

@@ -1,0 +1,13 @@
+.seccion { overflow: clip; }
+.seccion .escena { position: relative; display: grid; place-items: center; min-height: min(92svh, 860px); padding: 96px var(--margen); perspective: 1600px; opacity: 1; transform: none; }
+.texto { position: relative; z-index: 1; max-width: 860px; text-align: center; }
+.texto h2 { font-size: clamp(42px, 6.4vw, 92px); }
+.texto p { margin: 26px auto 34px; max-width: 30em; font-size: 19px; color: #cbc5ba; }
+.hoja { position: absolute; top: 9%; bottom: 9%; width: 50%; background: linear-gradient(112deg, #34302a, #1f1d1a 34%, #171614 34.2%, #22201c); box-shadow: inset 0 0 0 2px #a88c5b; transition: transform 1500ms var(--sale); }
+.izq { left: 0; transform-origin: 0 50%; transform: rotateY(74deg); }
+.der { right: 0; transform-origin: 100% 50%; transform: rotateY(-74deg); }
+@media (scripting: enabled) {
+  .escena:not([data-visto]) .izq, .escena:not([data-visto]) .der { transform: rotateY(0deg); }
+}
+@media (max-width: 760px) { .izq { transform: rotateY(88deg); } .der { transform: rotateY(-88deg); } .texto p { max-width: 17em; font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .hoja { transition: none; } }

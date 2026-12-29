@@ -1,0 +1,12 @@
+.seccion { padding-block: var(--aire); }
+.columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(40px, 7vw, 120px); align-items: start; }
+.columnas > div:first-child { position: sticky; top: 110px; }
+.seccion h2 { font-size: clamp(38px, 4.6vw, 66px); }
+.bajada { margin-top: 24px; font-size: 18px; color: var(--tinta-suave); max-width: 28em; }
+.incluye > div { padding-bottom: 26px; }
+.incluye dt { font: 400 26px/1.2 var(--titulo); letter-spacing: -0.02em; }
+.incluye dd { margin-top: 4px; color: var(--tinta-suave); font-size: 18px; }
+.aparte { margin-top: 22px; padding: clamp(24px, 3vw, 40px); border-radius: 14px; background: var(--pared); }
+.aparte p { margin-top: 8px; color: var(--tinta-suave); }
+.aparte ul { display: grid; gap: 8px; margin-top: 18px; padding-left: 18px; list-style: disc; }
+@media (max-width: 860px) { .columnas { grid-template-columns: minmax(0, 1fr); } .columnas > div:first-child { position: static; } }
